@@ -7,7 +7,7 @@
 - To get the url, click the green *Clone or download* button on the Github page:
 
 [[/images/d1.png]]
-[[/images/d2.png]]
+[[/images/d2.jpg]]
 
 - Open the *SpeedSignRecognitionSolution.sln* file with Visual Studio
 - Press *Ctrl + Shift + B* to build the solution (or click *Build* in the top row, than *Build solution*)
