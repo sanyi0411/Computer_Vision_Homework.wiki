@@ -1,5 +1,5 @@
 # Why did I choose this task
-Most of today's high end cars already have the capability to detect road signs, specially speed limit signs, detect what number is written on them and even set the cruise control according to this. And with 
+Most of today's high end cars already have the capability to detect road signs, specially speed limit signs, detect what number is written on them and even set the cruise control according to this. And with self-driving cars becoming more and more a thing it is an interesting topic how to best detect different signs and how can the car change it's behaviour according to these informations. I set out to try to replicate a possible way to detect speed limit signs. I choose to only include speed limit and not any kind of road sign because, in my opinion, they are one of the most important of all and also they are fairly easy the detect since they all come in the same shape: a black number on white background, inside a red cricle. I know, this isn't true for the U.S. (for example) but I live in Europe, so that's what we are going to work with
 
 # 3. How the program works
 - We are using the open-source computer vision library, called OpenCV
