@@ -6,34 +6,36 @@
 - Clone the repo using *git clone [url]*
 - To get the url, click the green *Clone or download* button on the Github page:
 
-[[/images/d1.png]]
+[[/images/um1.png]]
 
-[[/images/d2.jpg]]
+[[/images/um2.jpg]]
 
 - Open the *SpeedSignRecognitionSolution.sln* file with Visual Studio
 - Press *Ctrl + Shift + B* to build the solution (or click *Build* in the top row, then *Build solution*)
 - This will generate an *.exe* file. You can find this at *SpeedSignRecognitionSolution/x64/Debug* or *SpeedSignRecognitionSolution/x64/Release* depending on which version to built
-- You will need to supply arguments from the command line
-- It is always mandatory to give a path where the program can find the image or images to work on. It has to be a folder. You can give a relative path, like in the picture below, or absolute path. If you want it to work on a single image, put it in a separate folder
 
-[[/images/d3.jpg]]
+# 3. Arguments
+- You will need to supply arguments from the command line
+- It is always mandatory to give the path, where the program can find the image or images to work on. It has to be a folder. For this use the `-path=` flag. You can give a relative path, like in the picture below, or absolute path. If you want it to work on a single image, put it in a separate folder
+
+[[/images/um3.jpg]]
 
 - If you don't supply any other argument, the program will run using the given picture(s), and return the number(s) detected on them
 - You can switch to *developer mode* with the `-dev` flag
 - In this case you can tell the program what number should it see on the image(s) with the `-limit` flag
 - For example: if you put a 100 images in a folder, and in all of them there is a `30` speed limit sign, type `-limit=30` after the `-dev` flag and at the end you will get a percentage telling you how accurate the program is
 
-[[/images/d4.jpg]]
+[[/images/um4.jpg]]
 
 - For debugging purposes you can use the `-show` flag. This will print out all the intermediate pictures that are made while the program is running.
 
-[[/images/d5.jpg]]
+[[/images/um5.jpg]]
 
-[[/images/d6.jpg]]
+[[/images/um6.jpg]]
 
 - If you don't want to always run this exe from command line, you can supply arguments from Visual Studio, just like if you were from command line
 - For this, right click on the project in the *Solution Explorer*, than click *Properties* at the bottom of the list
 - On the left select the *Debug* tab
 - In the **Command line arguments** write whatever arguments you would give in the command line
 
-[[/images/d7.jpg]]
+[[/images/um7.jpg]]
