@@ -47,4 +47,8 @@
 - After that we use an algorithm called Hough transform. It was first by Hough in 1959 and later further improved by many others. It has many different subsets, one is for detecting circles. These subsets are already implemented in OpenCV
 - Using the the HoughCircle detection we can find all the (red) circles
 - After that we do another transformation: since the numbers are all black, we can discard all non black pixels and only leave whats black
-- Finally we try read the number: for this we use a module called Tesseract. This uses pre-trained modells to 'read' text. These model were previously trained by machine learning.
+- Finally we try read the number: for this we use a module called Tesseract. This uses pre-trained modells to 'read' text. These model were previously trained by machine learning.</br></br>
+- More info:
+- [Wikipedia](https://en.wikipedia.org/wiki/Hough_transform)
+- [Official OpenCV site](https://docs.opencv.org/master/d9/df8/tutorial_root.html)
+- 

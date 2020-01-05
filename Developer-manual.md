@@ -9,7 +9,7 @@ Most of today's high end cars already have the capability to detect road signs, 
 - The program has 3 main parts, which you can see in the *main.cpp*
 
 ## Read the commands
-- OpenCV has a built in *CommandLineParser* class
+- OpenCV has a built in [CommandLineParser](https://docs.opencv.org/master/d0/d2e/classcv_1_1CommandLineParser.html) class
 - I have wrapped this in my own *CLParser* class to better suit my needs. This class has methods to return the path to the folder, containing the images we want to work on, the mode, in which we want the program to run, this can either be *user* or *developer*, a kind of switch, which determines if the user wants to see the intermediate images, like where did the program detected circles and how it cropped them, and the speed limit value that should be detected on all images, in case it is run on images, whose values is known. In this case a the program will return a percentage, how accurate it was
 - These "queries" are put in a try-catch block, because for example if the user doesn't provide a folder path, which is always mandatory, we throw an error, stating what the problem was
 - The path has to a folder. If you want to read only one image, put it in a separate folder
@@ -28,8 +28,8 @@ Most of today's high end cars already have the capability to detect road signs, 
 - For debugging purposes you can use the `-show` flag. This will print out all the intermediate pictures that are made while the program is running.
 
 ## Load images
-- The ImageLoader class takes care of loading the images into cv::Mat. Mat stands for matrix. This is format in which OpenCV stores images. Since we can load in hundreds of images, I used the standard C++ vector to store these Mats.
-- In this case too, OpenCV has a built in function we can use. The *cv::glob* function goes a folder and stores each and every name of all the files within this folder, include their full path. I used this the get the names of the images stored in the given folder.
+- The ImageLoader class takes care of loading the images into [cv::Mat](https://docs.opencv.org/master/d3/d63/classcv_1_1Mat.html). Mat stands for matrix. This is format in which OpenCV stores images. Since we can load in hundreds of images, I used the standard C++ vector to store these Mats.
+- In this case too, OpenCV has a built in function we can use. The [cv::glob](https://docs.opencv.org/master/db/de0/group__core__utils.html#gaf91b7f383218e2d3f760939140942297) function goes a folder and stores each and every name of all the files within this folder, include their full path. I used this the get the names of the images stored in the given folder.
 - With this I could easily use the *cv::imread* function in a for loop to load all the images and stored them in a vector
 - At the end this vector of Mats is returned
 
@@ -44,15 +44,15 @@ Most of today's high end cars already have the capability to detect road signs, 
 - The *ReadSpeedLimit* class passes the received Mat to this class
 - First we blur the image to reduce errors due to uneven edges
 - The images are usually coded in BGR (blue-green-red) format. We need to convert it to HSV (hue-saturation-value)
-- Then we use thresholding in the image. Red colors are in a specific hue range. The *cv::inRange* function discards any information outside the given ranges and keep only what's in them
+- Then we use thresholding in the image. Red colors are in a specific hue range. The [cv::inRange](https://docs.opencv.org/master/d2/de8/group__core__array.html#ga48af0ab51e36436c5d04340e036ce981) function discards any information outside the given ranges and keep only what's in them
 
 [[/images/dm2.jpg]]
 
-- As I mentioned and as you can see in the code the red colors are in two specific hue range. In the next step combine these images. As a result we get a binary image: it only consists of black and white pixels, no grayscale. The resulting image will be white where the original image had red pixels and black everywhere else.
+- As I mentioned and as you can see in the code the red colors are in two specific hue range. In the next step [combine these images](https://docs.opencv.org/master/d2/de8/group__core__array.html#gafafb2513349db3bcff51f54ee5592a19). As a result we get a binary image: it only consists of black and white pixels, no grayscale. The resulting image will be white where the original image had red pixels and black everywhere else.
 
 [[/images/dm3.jpg]]
 
-- In OpenCV there is a built in function that finds circles in the image. It is the *cv::HoughCircle*
+- In OpenCV there is a built in function that finds circles in the image. It is the [cv::HoughCircles](https://docs.opencv.org/master/dd/d1a/group__imgproc__feature.html#ga47849c3be0d0406ad3ca45db65a25d2d)
 - It calculates the x and y coordinates of the center point of circle and it's radius and puts these in a *cv::Vec3f*
 - Since there can be more than one circle in the image, we need to use a vector of these
 - The results will be put in the variable we supplied as the second argument
@@ -69,7 +69,7 @@ Most of today's high end cars already have the capability to detect road signs, 
 ### Reading the numbers
 - The *ReadText* class has one function. It's job is to read whatever is written on the image
 - This function receives a list(vector) of cv::Mats. These are the cropped images from the previous step
-- The *Tesseract* is a standalone library for OpenCV, used for text detection and processing
+- The [Tesseract](https://docs.opencv.org/3.4/d7/ddc/classcv_1_1text_1_1OCRTesseract.html) is a standalone library for OpenCV, used for text detection and processing
 - First we need to make a small border for the image. This way Tesseract has easier job, because the text won't fill out the entire image
 - Since the cropped images are made from the original color image, here we need to make it grayscaled
 - Then threshold to get a binary image, just like we did in the previous step
