@@ -39,3 +39,12 @@
 - In the **Command line arguments** write whatever arguments you would give in the command line
 
 [[/images/um7.jpg]]
+
+# 4. Brief theoretical background
+- For more in-depth info see: [Developer manual](https://github.com/sanyi0411/Computer_Vision_Homework/wiki/Developer-manual)
+- The first idea to use here is that speed limit sign always have a red circle around, a white background and a black number in them
+- We try to find these red circles by keeping only the red pixels in the image and discarding all the others
+- After that we use an algorithm called Hough transform. It was first by Hough in 1959 and later further improved by many others. It has many different subsets, one is for detecting circles. These subsets are already implemented in OpenCV
+- Using the the HoughCircle detection we can find all the (red) circles
+- After that we do another transformation: since the numbers are all black, we can discard all non black pixels and only leave whats black
+- Finally we try read the number: for this we use a module called Tesseract. This uses pre-trained modells to 'read' text. These model were previously trained by machine learning.
