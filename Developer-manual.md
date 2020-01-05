@@ -89,9 +89,10 @@ Most of today's high end cars already have the capability to detect road signs, 
 - To test the accuracy of the program I was told to use still images
 - I could find big collections of pictures of speed limit signs online but they were way too low resolution to use so I collected all the pictures individually
 - I put all of them in the [images](https://github.com/sanyi0411/Computer_Vision_Homework/tree/master/images) folder
-- For testing I run the program in *developer mode* for all three folders
+- At the end I was able to collect **171** images
+- For testing I run the program in *developer mode* for all three folders (sample30, sample50, sample60)
 - Different pictures have different shades and compositions of red in them, so I run the program several times, with different settings every time
-- In the *readText.cpp* I changed the threshold value (3rd parameter) from 10 to 80 by increments of 10 every time
+- In the *readText.cpp* I changed the threshold value (3rd parameter) from 10 to 80 by increments of 5 every time
 - In the *detectCircles.cpp* I changed the hue ranges by increments of 5
 - If I run with the same settings, it was very consistent, no changes in accuracy
 - The best accuracy I got was 79%, on the *sample30* folder
