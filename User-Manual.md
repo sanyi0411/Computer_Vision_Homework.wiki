@@ -51,4 +51,3 @@
 - More info:
 - [Wikipedia](https://en.wikipedia.org/wiki/Hough_transform)
 - [Official OpenCV site](https://docs.opencv.org/master/d9/df8/tutorial_root.html)
-- 

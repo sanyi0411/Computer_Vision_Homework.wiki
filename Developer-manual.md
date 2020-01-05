@@ -30,7 +30,7 @@ Most of today's high end cars already have the capability to detect road signs, 
 ## Load images
 - The ImageLoader class takes care of loading the images into [cv::Mat](https://docs.opencv.org/master/d3/d63/classcv_1_1Mat.html). Mat stands for matrix. This is format in which OpenCV stores images. Since we can load in hundreds of images, I used the standard C++ vector to store these Mats.
 - In this case too, OpenCV has a built in function we can use. The [cv::glob](https://docs.opencv.org/master/db/de0/group__core__utils.html#gaf91b7f383218e2d3f760939140942297) function goes a folder and stores each and every name of all the files within this folder, include their full path. I used this the get the names of the images stored in the given folder.
-- With this I could easily use the *cv::imread* function in a for loop to load all the images and stored them in a vector
+- With this I could easily use the [cv::imread](https://docs.opencv.org/master/d4/da8/group__imgcodecs.html#ga288b8b3da0892bd651fce07b3bbd3a56) function in a for loop to load all the images and stored them in a vector
 - At the end this vector of Mats is returned
 
 ## Read the signs
